@@ -1,6 +1,6 @@
 # tree-sitter-8th
 
-This is a [tree-sitter](https://tree-sitter.github.io/) grammar for [8th](https://8th-dev.com/), a Forth-like language. Exercism's [representer](https://github.com/exercism/representer) uses it to parse solutions on the [8th track](https://exercism.org/tracks/8th). It covers the 8th taught on that track. The track names no 8th version, so the grammar follows the syntax used in the track's example solutions and the 8th manual.
+This is a [tree-sitter](https://tree-sitter.github.io/) grammar for [8th](https://8th-dev.com/), a Forth-like language. Exercism's [representer](https://github.com/exercism/representer) uses it to parse solutions on the [8th track](https://exercism.org/tracks/8th). It covers the 8th taught on that track. The track names no 8th version, so the grammar follows the syntax used in the track's example solutions.
 
 The grammar's language name is `eighth`, because `8th` can't be an identifier.
 
