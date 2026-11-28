@@ -1,0 +1,197 @@
+==================
+If then
+==================
+
+: leap-year? \ n -- b
+        dup 400 n:mod !if drop true ;then
+        dup 100 n:mod !if drop false ;then
+        4 n:mod not
+;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (comment)
+    (word)
+    (number)
+    (word)
+    (if_statement
+      (block
+        (word)
+        (true)))
+    (word)
+    (number)
+    (word)
+    (if_statement
+      (block
+        (word)
+        (false)))
+    (number)
+    (word)
+    (word)))
+
+==================
+If else then
+==================
+
+: sign 0 n:< if "neg" else "pos" then ;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (number)
+    (word)
+    (if_statement
+      (block
+        (string))
+      (block
+        (string)))))
+
+==================
+Global namespace forms
+==================
+
+s:len2 n:= G:if 0 G:else 1 G:then
+G:!if drop G:then
+
+---
+
+(source_file
+  (word)
+  (word)
+  (if_statement
+    (block
+      (number))
+    (block
+      (number)))
+  (if_statement
+    (block
+      (word))))
+
+==================
+Repeat until
+==================
+
+: eggCount  \ n -- n
+    0 swap
+    repeat
+        dup 1 band
+        rot n:+ swap
+        1 shr
+        dup 0 n:=
+    until!
+    drop
+;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (comment)
+    (number)
+    (word)
+    (loop_statement
+      (block
+        (word)
+        (number)
+        (word)
+        (word)
+        (word)
+        (word)
+        (number)
+        (word)
+        (word)
+        (number)
+        (word)))
+    (word)))
+
+==================
+Repeat again with break
+==================
+
+repeat
+  dup 0 n:= if break then
+  n:1-
+again
+
+---
+
+(source_file
+  (loop_statement
+    (block
+      (word)
+      (number)
+      (word)
+      (if_statement
+        (block
+          (word)))
+      (word))))
+
+==================
+Repeat while
+==================
+
+repeat 1 shr dup while drop
+
+---
+
+(source_file
+  (loop_statement
+    (block
+      (number)
+      (word)
+      (word)))
+  (word))
+
+==================
+Quotations
+==================
+
+: list \ n -- a
+  >r allergens ( r@ swap allergic-to? ) a:filter rdrop
+;
+G:( G:-rot s:@ G:) s:each
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (comment)
+    (word)
+    (word)
+    (quotation
+      (block
+        (word)
+        (word)
+        (word)))
+    (word)
+    (word))
+  (quotation
+    (block
+      (word)
+      (word)))
+  (word))
+
+==================
+Early exit
+==================
+
+: f empty? if drop ;; then a:pop ;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (word)
+    (if_statement
+      (block
+        (word)
+        (word)))
+    (word)))

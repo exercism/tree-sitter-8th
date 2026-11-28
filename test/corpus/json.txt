@@ -1,0 +1,121 @@
+==================
+Arrays
+==================
+
+["eggs", "peanuts", "shellfish"] constant allergens
+[] [5] [0, 1] [[1,2],[3]]
+
+---
+
+(source_file
+  (array
+    (string)
+    (string)
+    (string))
+  (constant_definition
+    (identifier))
+  (array)
+  (array
+    (number))
+  (array
+    (number)
+    (number))
+  (array
+    (array
+      (number)
+      (number))
+    (array
+      (number))))
+
+==================
+Maps
+==================
+
+{ ")" : "(", "]" : "[" } constant delimiters
+{"a":0,"b":null}
+
+---
+
+(source_file
+  (map
+    (pair
+      (string)
+      (string))
+    (pair
+      (string)
+      (string)))
+  (constant_definition
+    (identifier))
+  (map
+    (pair
+      (string)
+      (number))
+    (pair
+      (string)
+      (null))))
+
+==================
+Bare keys
+==================
+
+{ Mercury: 0.2408467,
+  Sun:     null
+} constant orbital-periods
+
+---
+
+(source_file
+  (map
+    (pair
+      (key)
+      (number))
+    (pair
+      (key)
+      (null)))
+  (constant_definition
+    (identifier)))
+
+==================
+Words inside JSON
+==================
+
+{
+  class: "circular-buffer",
+  methods: { read: ' read, write: ' d:Mon }
+}
+
+---
+
+(source_file
+  (map
+    (pair
+      (key)
+      (string))
+    (pair
+      (key)
+      (map
+        (pair
+          (key)
+          (tick
+            (word)))
+        (pair
+          (key)
+          (tick
+            (word)))))))
+
+==================
+Comments inside JSON
+==================
+
+[
+  1, \ the first one
+  2
+]
+
+---
+
+(source_file
+  (array
+    (number)
+    (comment)
+    (number)))

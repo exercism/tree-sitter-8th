@@ -1,0 +1,31 @@
+==================
+Line comments
+==================
+
+\ Based on FORTH version
+: f \ n -- n
+  -- a comment that starts with two dashes
+  dup ;
+
+---
+
+(source_file
+  (comment)
+  (word_definition
+    (identifier)
+    (comment)
+    (comment)
+    (word)))
+
+==================
+Block comments
+==================
+
+(* a comment
+   over two lines *) 1
+
+---
+
+(source_file
+  (comment)
+  (number))

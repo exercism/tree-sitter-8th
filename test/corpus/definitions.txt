@@ -1,0 +1,119 @@
+==================
+Word definition
+==================
+
+: two-fer \ s|null -- s
+  null?      if drop "you" then
+  dup "" s:= if drop "you" then
+  "One for %s, one for me." s:strfmt
+;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (comment)
+    (word)
+    (if_statement
+      (block
+        (word)
+        (string)))
+    (word)
+    (string)
+    (word)
+    (if_statement
+      (block
+        (word)
+        (string)))
+    (string)
+    (word)))
+
+==================
+Chained definitions with ;:
+==================
+
+: >a "" s:/ ;: a> "" a:join ;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (string)
+    (word))
+  (word_definition
+    (identifier)
+    (string)
+    (word)))
+
+==================
+Definition names that look like other tokens
+==================
+
+: +gigasecond 1t d:+msec ;
+: (atbash) s:lc ;
+: value a:len ;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (number)
+    (word))
+  (word_definition
+    (identifier)
+    (word))
+  (word_definition
+    (identifier)
+    (word)))
+
+==================
+Constants and variables
+==================
+
+46 constant period
+var position
+var, count
+
+---
+
+(source_file
+  (number)
+  (constant_definition
+    (identifier))
+  (variable_definition
+    (identifier))
+  (variable_definition
+    (identifier)))
+
+==================
+Needs
+==================
+
+needs types/set
+needs incs/string.8th
+
+---
+
+(source_file
+  (needs
+    (word))
+  (needs
+    (word)))
+
+==================
+Stack effect diagram
+==================
+
+: find-b-and-c SED: n -- a
+  dup ;
+
+---
+
+(source_file
+  (word_definition
+    (identifier)
+    (comment)
+    (word)))

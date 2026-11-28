@@ -1,0 +1,127 @@
+==================
+Numbers
+==================
+
+42 -1 0.2408467 1e9 1k 1g 1t 0xff $1F
+
+---
+
+(source_file
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number))
+
+==================
+Words that start with digits
+==================
+
+2drop 3dup 1+ n:1- 2nip
+
+---
+
+(source_file
+  (word)
+  (word)
+  (word)
+  (word)
+  (word))
+
+==================
+Strings
+==================
+
+"Whoa, chill out!" "\"quoted\"" "a\\b" ""
+
+---
+
+(source_file
+  (string)
+  (string)
+  (string)
+  (string))
+
+==================
+Characters
+==================
+
+'a 'Z '0 '} ')
+
+---
+
+(source_file
+  (character)
+  (character)
+  (character)
+  (character)
+  (character))
+
+==================
+Booleans and null
+==================
+
+true false null null? null;
+
+---
+
+(source_file
+  (true)
+  (false)
+  (null)
+  (word)
+  (word))
+
+==================
+Regex literals
+==================
+
+/[^[:alnum:]]/ "" s:replace!
+/[^[:digit:] ]+/ r:match
+/(.)\1*/ r:matchall[]
+
+---
+
+(source_file
+  (regex)
+  (string)
+  (word)
+  (regex)
+  (word)
+  (regex)
+  (word))
+
+==================
+Division is a word
+==================
+
+10 2 / 4 /2up
+
+---
+
+(source_file
+  (number)
+  (number)
+  (word)
+  (number)
+  (word))
+
+==================
+Tick
+==================
+
+' s:cmp a:sort ' G:>n a:map
+
+---
+
+(source_file
+  (tick
+    (word))
+  (word)
+  (tick
+    (word))
+  (word))
